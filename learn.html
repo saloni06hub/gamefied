@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STEM Quest • Start Learning Hub</title>
+  <meta name="theme-color" content="#19a8f7" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .hub {max-width:1100px;margin:40px auto;padding:0 16px;}
+    .hub h1{font-size:1.8rem;margin:0 0 12px;font-weight:800}
+    .hub .sub{color:var(--muted);margin-bottom:24px}
+    .hub-grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));}
+    .hub-card{background:var(--card);border:1.5px solid var(--border);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow);}
+    .hub-card .title{font-weight:800;display:flex;gap:8px;align-items:center}
+    .hub-card .desc{font-size:.85rem;color:var(--muted)}
+    .hub-card .actions{display:flex;gap:8px;flex-wrap:wrap}
+    .hub-card button,.hub-card a{flex:1;background:var(--bg-alt);border:0;border-radius:10px;padding:8px 10px;font-weight:700;cursor:pointer;text-align:center}
+    .hub-card button:hover,.hub-card a:hover{background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff}
+    .row{display:flex;gap:10px}
+    .row select{flex:1;padding:8px 10px;border-radius:10px;border:1.5px solid var(--border);background:var(--bg-alt);font-weight:600}
+    .mini-note{font-size:.75rem;color:var(--muted)}
+    .topbar{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--border)}
+    .brand{font-weight:900}
+    .back{background:var(--bg-alt);border:0;border-radius:10px;padding:8px 10px;font-weight:700;cursor:pointer}
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand">🔭 STEM Quest</div>
+    <button class="back" onclick="location.href='create.html'">← Back</button>
+  </div>
+  <main class="hub" id="hub">
+    <h1>Start Learning</h1>
+    <div class="sub">Pick what you feel like doing right now—play a game, understand a topic, or jump into an animation.</div>
+
+    <div class="hub-grid">
+      <section class="hub-card" id="card-explore">
+        <div class="title">🎮 Explore Games</div>
+        <div class="desc">We’ll pick a random topic’s game for you. Great for a quick challenge.</div>
+        <div class="row">
+          <select id="ex-subject"></select>
+          <select id="ex-grade"></select>
+        </div>
+        <div class="actions">
+          <button id="btnExplore">Surprise Game</button>
+        </div>
+        <div class="mini-note">Tip: Choose a subject + grade, then let us surprise you.</div>
+      </section>
+
+      <section class="hub-card" id="card-understand">
+        <div class="title">📘 Understand a Topic</div>
+        <div class="desc">Browse chapters and open topic resources (explanation, animation, game).</div>
+        <div class="row">
+          <select id="ut-subject"></select>
+          <select id="ut-grade"></select>
+        </div>
+        <div class="actions">
+          <button id="btnUnderstand">Browse Chapters</button>
+        </div>
+      </section>
+
+      <section class="hub-card" id="card-animation">
+        <div class="title">🎞️ Choose Animation</div>
+        <div class="desc">Go straight to animations via the topics list.</div>
+        <div class="row">
+          <select id="an-subject"></select>
+          <select id="an-grade"></select>
+        </div>
+        <div class="actions">
+          <button id="btnAnimation">Pick a Chapter</button>
+        </div>
+      </section>
+
+      <section class="hub-card" id="card-quiz">
+        <div class="title">⚡ Quick Quiz</div>
+        <div class="desc">Jump to a quick quiz on a random topic.</div>
+        <div class="row">
+          <select id="q-subject"></select>
+          <select id="q-grade"></select>
+        </div>
+        <div class="actions">
+          <button id="btnQuiz">Random Quiz</button>
+        </div>
+      </section>
+
+      <section class="hub-card" id="card-resume">
+        <div class="title">⏯️ Resume Learning</div>
+        <div class="desc">Continue from where you left across subjects.</div>
+        <div class="actions">
+          <button id="btnResume">Resume</button>
+        </div>
+        <div class="mini-note" id="resumeNote"></div>
+      </section>
+
+      <section class="hub-card" id="card-surprise">
+        <div class="title">🎲 Surprise Me</div>
+        <div class="desc">Total wildcard—any subject, any grade, any topic!</div>
+        <div class="actions">
+          <button id="btnWildcard">I’m Feeling Lucky</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+  <script src="learn.js"></script>
+</body>
+</html>

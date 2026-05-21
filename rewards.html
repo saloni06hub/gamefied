@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STEM Quest • Rewards</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .topbar{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--border)}
+    .brand{font-weight:900}
+    .back{background:var(--bg-alt);border:0;border-radius:10px;padding:8px 10px;font-weight:700;cursor:pointer}
+    .wrap{max-width:1100px;margin:24px auto;padding:0 16px}
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand">🔭 STEM Quest</div>
+    <nav>
+      <button id="themeToggle" class="btn ghost small" style="margin-right:8px">🌙</button>
+      <a class="btn small" href="create.html">Home</a>
+    </nav>
+  </div>
+  <main class="wrap">
+    <section id="rewards" class="panel alt" style="background:transparent;border:0;box-shadow:none;padding:0">
+      <h2 data-i18n="rewards.title">Rewards & Badges</h2>
+      <div id="unclaimedContainer" style="margin:10px 0 12px"></div>
+      <div id="questsContainer" style="margin:10px 0 18px"></div>
+      <div id="badgeFilters" style="margin:10px 0"></div>
+      <div class="badges" id="badgeContainer"></div>
+      <p class="small" data-i18n="rewards.hint">Earn badges by completing topics, maintaining streaks, and reaching point milestones.</p>
+    </section>
+  </main>
+  <!-- Celebration sound (tiny) -->
+  <audio id="celebrateSound" preload="auto">
+    <source src="data:audio/mp3;base64,//uQxAAAAAAAAAAAAAAAAAAAAAAAWGluZwAAAA8AAAADAAACcQCA//////////8AAAACcQB//////////wAA" type="audio/mpeg" />
+  </audio>
+  <script src="backend.js"></script>
+  <script src="server_bridge.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>STEM Quest • Fun STEM Learning</title>
+	<meta name="description" content="Gamified STEM learning platform for grades 6-12 with multilingual support and offline access." />
+	<link rel="manifest" href="manifest.webmanifest" />
+	<meta name="theme-color" content="#19a8f7" />
+	<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128'%3E%3Ccircle cx='64' cy='64' r='64' fill='%2319a8f7'/%3E%3Ctext x='50%' y='54%' font-size='60' text-anchor='middle' fill='white' font-family='Segoe UI'%3EΣ%3C/text%3E%3C/svg%3E" />
+	<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+	<noscript>This application needs JavaScript enabled.</noscript>
+	<!-- Top Navigation -->
+	<header class="top-nav" role="banner">
+		<div class="nav-inner">
+			<div class="logo" aria-label="STEM Quest logo" role="img">🔭 STEM Quest</div>
+			<nav class="main-links" aria-label="Primary">
+				<a href="#home" data-i18n="nav.home">Home</a>
+				<a href="#subjects" data-i18n="nav.subjects">Subjects</a>
+				<a href="rewards.html" data-i18n="nav.rewards">Rewards</a>
+				<a href="#leaderboard" data-i18n="nav.leaderboard">Leaderboard</a>
+			</nav>
+			<div class="nav-right">
+				<button id="themeToggle" class="btn ghost" title="Toggle theme">🌙</button>
+				<select id="langSelect" aria-label="Language switcher"></select>
+				<span id="accountPill" class="small" style="display:none"></span>
+				<a class="btn ghost" id="loginLink" href="login.html?role=student" data-i18n="btn.studentLogin">Student Login</a>
+				<a class="btn primary" href="login.html?role=admin" data-i18n="btn.adminLogin">Admin Login</a>
+			</div>
+		</div>
+	</header>
+
+	<!-- Hero Split -->
+	<section class="hero" id="home">
+		<div class="hero-left">
+			<div class="mascot-grid">
+				<a class="mascot physics" href="subject-info.html?subject=physics" aria-label="Physics Rocket" title="Why Physics?">🚀</a>
+				<a class="mascot coding" href="subject-info.html?subject=coding" aria-label="Coding Robot" title="Why Coding?">🤖</a>
+				<a class="mascot math" href="subject-info.html?subject=math" aria-label="Math Monkey" title="Why Math?">🐵</a>
+				<a class="mascot eng" href="subject-info.html?subject=engineering" aria-label="Engineering Gears" title="Why Engineering?">⚙️</a>
+			</div>
+			<h1 data-i18n="hero.title">Make STEM Learning a Fun Quest</h1>
+			<p class="tagline" data-i18n="hero.subtitle">Interactive games, quizzes, and challenges for Classes 6–12. Learn offline. Earn badges. Stay motivated.</p>
+			<div class="cta-row">
+				<button class="btn primary big" id="startLearning" data-i18n="hero.cta">Start Learning</button>
+				<button class="btn secondary big" id="exploreSubjects" data-i18n="hero.explore">Explore Subjects</button>
+			</div>
+			<div class="streak-box" id="streakBox" aria-live="polite" data-i18n="streak.today">🔥 Streak: 0 days</div>
+		</div>
+		<div class="hero-right">
+			<div class="game-preview" id="gamePreview" aria-label="Animated game preview carousel">
+				<canvas id="miniGameCanvas" width="320" height="180" aria-hidden="true"></canvas>
+				<div class="preview-caption" id="previewCaption">Learn with – FUN!</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- Subject Flow -->
+	<section id="subjects" class="panel">
+		<h2 data-i18n="subjects.title">Choose a Subject</h2>
+		<div class="subject-icons" id="subjectIcons" aria-live="polite"></div>
+		<div class="flow" id="flowContainer">
+			<!-- Dynamic steps: grades, chapters, topics, games -->
+		</div>
+	</section>
+
+	<!-- Rewards -->
+	<section id="rewards" class="panel alt">
+		<h2 data-i18n="rewards.title">Rewards & Badges</h2>
+		<div id="unclaimedContainer" style="margin:10px 0 12px"></div>
+		<div id="questsContainer" style="margin:10px 0 18px"></div>
+		<div class="badges" id="badgeContainer"></div>
+		<p class="small" data-i18n="rewards.hint">Earn badges by completing topics, maintaining streaks, and reaching point milestones.</p>
+		<div id="badgeFilters" style="margin-top:8px"></div>
+	</section>
+
+	<!-- Leaderboard -->
+	<section id="leaderboard" class="panel">
+		<h2 data-i18n="leaderboard.title">Leaderboard</h2>
+		<div class="lb-tabs" role="tablist">
+			<button class="tab active" id="tabAllTime" role="tab" aria-selected="true">All-time</button>
+			<button class="tab" id="tabWeek" role="tab" aria-selected="false">This Week</button>
+		</div>
+		<div class="lb-podium" id="lbPodium" aria-live="polite"></div>
+		<ol class="leaderboard" id="leaderboardList" aria-live="polite"></ol>
+	</section>
+
+	<!-- Footer -->
+	<footer class="site-footer">
+		<div class="foot-inner">
+			<div>© <span id="year"></span> STEM Quest</div>
+			<div class="foot-links">
+				<a href="#" data-i18n="footer.about">About</a>
+				<a href="#" data-i18n="footer.contact">Contact</a>
+				<a href="#" data-i18n="footer.schools">Schools</a>
+				<a href="#" data-i18n="footer.privacy">Privacy</a>
+				<a href="#" data-i18n="footer.offline">Offline App</a>
+			</div>
+		</div>
+	</footer>
+
+	<!-- Standalone login page now handles authentication -->
+
+	<!-- Audio (small, inline) -->
+	<audio id="clickSound" preload="auto">
+		<source src="data:audio/mp3;base64,//uQxAAAAAAAAAAAAAAAAAAAAAAAWGluZwAAAA8AAAACAAACcQCA//////////8AAAACcQB//////////wAA" type="audio/mpeg" />
+	</audio>
+
+	<!-- Celebration sound (tiny) -->
+	<audio id="celebrateSound" preload="auto">
+		<source src="data:audio/mp3;base64,//uQxAAAAAAAAAAAAAAAAAAAAAAAWGluZwAAAA8AAAADAAACcQCA//////////8AAAACcQB//////////wAA" type="audio/mpeg" />
+	</audio>
+
+	<!-- Learning Assistant UI -->
+	<button id="assistantFab" class="assistant-fab" title="Ask for help (A)">💡</button>
+	<div id="assistantWrap" class="assistant-backdrop" aria-hidden="true">
+		<div class="assistant-modal">
+			<div class="assistant-header">
+				<div class="assistant-title">Learning Assistant</div>
+				<button id="assistantClose" class="assistant-close">Close</button>
+			</div>
+			<div class="assistant-search">
+				<input id="assistantQuery" type="text" placeholder="Describe your difficulty (e.g., I can’t get the range formula)" />
+				<button id="assistantAsk">Ask</button>
+			</div>
+			<div class="assistant-chips" id="assistantChips" aria-label="Quick topics"></div>
+			<div id="assistantContent">
+				<div class="assistant-section small">Tip: The assistant adapts to your current topic and offers examples, steps, and tiny calculators.</div>
+			</div>
+		</div>
+	</div>
+
+	<script src="app.js" defer></script>
+	<script src="topics.js" defer></script>
+	<script src="backend.js" defer></script>
+	<script src="server_bridge.js" defer></script>
+	<script>
+	(function(){
+	  async function syncAccount(){
+	    try{
+	      const me = await Backend.me();
+	      const pill = document.getElementById('accountPill');
+	      const login = document.getElementById('loginLink');
+	      if(me){
+	        pill.style.display='inline-block';
+	        pill.innerHTML = `👤 ${me.display_name||me.username} <button id="logoutBtn" class="btn small">Logout</button>`;
+	        login.style.display='none';
+	        setTimeout(()=>{
+	          const out=document.getElementById('logoutBtn');
+	          if(out){
+	            out.onclick = async ()=>{
+	              try{ await Backend.logout(); }catch(e){}
+	              location.reload();
+	            };
+	          }
+	        },0);
+	      } else {
+	        pill.style.display='none';
+	        pill.innerHTML='';
+	        login.style.display='inline-block';
+	      }
+	    }catch(e){}
+	  }
+	  if(window.Backend) syncAccount(); else window.addEventListener('load', syncAccount);
+	})();
+	</script>
+</body>
+</html>
